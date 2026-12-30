@@ -82,7 +82,7 @@
   @media (min-width: 821px) { .envelope { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
   .verdict[data-on] .big { animation: stamp .15s var(--land); text-wrap: balance; }
   .route path { stroke: var(--route); } .route svg { animation: route 1.4s cubic-bezier(.6, 0, .2, 1) both; } .route span { animation: arrive .15s both; }
-  .sculpture { opacity: 0; } .sculpture[data-on] { opacity: 1; }
+  .sculpture canvas { opacity: 0; } .sculpture[data-on] canvas { opacity: 1; } .sculpture[data-on] img { visibility: hidden; }
   .slider { display: block; width: 100%; height: 44px; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
   .slider::-webkit-slider-runnable-track { height: 4px; background: currentColor; } .slider::-moz-range-track { height: 4px; background: currentColor; }
   .slider::-webkit-slider-thumb { appearance: none; width: 22px; height: 34px; margin-top: -15px; background: currentColor; } .slider::-moz-range-thumb { width: 22px; height: 34px; border: 0; border-radius: 0; background: currentColor; }

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { content, langs, names, SITE, type Lang } from "@/lib/i18n";
 import { body, poster } from "@/lib/fonts";
@@ -21,6 +22,7 @@ export default async function Layout({ params, children }: LayoutProps<"/[lang]"
           {children}
           <Panel lang={lang} names={names(lang)} ui={{ mind: ui.mind, mindIntro: ui.mindIntro, noScript: ui.noScript }} />
         </div>
+        <Analytics />
       </body>
     </html>
   );

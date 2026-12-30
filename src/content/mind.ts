@@ -2,7 +2,7 @@ import type { From } from "@/mind/store";
 
 /** What the site says about the visit. Thoughts are about what someone did, never about what it expects next. */
 const en = {
-  open: "What it’s thinking", close: "Close", sealed: "Sealed at", broken: "Crossed out at", soundOn: "Turn sound on", soundOff: "Turn sound off", announce: "The site has written a prediction and sealed it.",
+  open: "What it’s thinking", close: "Close", sealed: "Sealed at", closed: "Sealed", broken: "Crossed out at", soundOn: "Turn sound on", soundOff: "Turn sound off", announce: "The site has written a prediction and sealed it.",
   seals: { first: "The first project you’ll open", longest: "Where you’ll stay longest", end: "How far you’ll read", why: "Why you’re here" },
   thoughts: {
     work: (n: string) => `${n}. Working hours. This could be work.`, late: (n: string) => `${n}. Nobody reads portfolios this late without a reason.`, free: (n: string) => `${n}. Your own time. So you’re curious.`,
@@ -37,7 +37,7 @@ const en = {
 export type Thought = keyof typeof en.thoughts;
 
 const bg: typeof en = {
-  open: "Какво си мисли", close: "Затвори", sealed: "Запечатано в", broken: "Зачеркнато в", soundOn: "Включи звука", soundOff: "Изключи звука", announce: "Сайтът записа предвиждане и го запечата.",
+  open: "Какво си мисли", close: "Затвори", sealed: "Запечатано в", closed: "Запечатано", broken: "Зачеркнато в", soundOn: "Включи звука", soundOff: "Изключи звука", announce: "Сайтът записа предвиждане и го запечата.",
   seals: { first: "Кой проект ще отвориш първо", longest: "Къде ще останеш най-дълго", end: "Докъде ще стигнеш", why: "Защо си тук" },
   thoughts: {
     work: (n) => `${n}. Работно време. Може да е по работа.`, late: (n) => `${n}. Никой не разглежда портфолиа толкова късно без причина.`, free: (n) => `${n}. Свободното ти време. Значи ти е любопитно.`,

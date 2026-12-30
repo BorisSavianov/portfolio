@@ -21,10 +21,11 @@ export const other = (lang: Lang): Lang => (lang === "en" ? "bg" : "en");
 /** English lives at the root, Bulgarian under /bg. */
 export const url = (lang: string, path = "") => (lang === "bg" ? `/bg${path}` : path || "/");
 
+const siteName = "Boris Savyanov";
 export function pageMeta(lang: string, path: string, title: string, description: string) {
   return {
     title, description,
     alternates: { canonical: url(lang, path), languages: { en: url("en", path), bg: url("bg", path), "x-default": url("en", path) } },
-    openGraph: { title, description, url: url(lang, path), siteName: "Boris Savyanov", locale: lang === "bg" ? "bg_BG" : "en_GB", type: "website" as const },
+    openGraph: { title, description, url: url(lang, path), siteName, locale: lang === "bg" ? "bg_BG" : "en_GB", type: "website" as const, images: [{ url: `/${lang}/opengraph-image`, width: 1200, height: 630, alt: siteName }] },
   };
 }

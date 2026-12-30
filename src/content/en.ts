@@ -92,6 +92,7 @@ export const en: Content = {
     title: "CV", description: "Boris Savyanov’s CV: projects, experience, awards and skills.",
     profile: "Full-stack developer and final-year student. Taking on part-time and freelance work now, full-time from summer 2027.",
     headings: { projects: "Projects", experience: "Experience", awards: "Awards", education: "Education", skills: "Skills", languages: "Languages" },
+    city: "Veliko Tarnovo, Bulgaria", school: "Vasil Drumev High School of Mathematics and Natural Sciences, Veliko Tarnovo", download: "Download as PDF",
     projects: [
       { title: "OmniLab", meta: "Team of two", text: "A lab for programming and physics built around prediction. I made most of the simulation builder, the mobile app and the accounts.", href: "https://www.omni-lab.app/en" },
       { title: "Дишай ВТ", meta: "Team of three", text: "A 72-hour air-quality forecast. I made the 3D story, the Telegram bot, the alerts and the iPhone app. Error 41% lower than the European forecast for Veliko Tarnovo last winter.", href: "https://dishay-vt.vercel.app" },

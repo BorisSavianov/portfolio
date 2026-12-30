@@ -1,10 +1,11 @@
+"use client";
+import dynamic from "next/dynamic";
 import type { Slug } from "@/content/types";
 import { exhibits } from "@/content/exhibits";
 import type { Lang } from "@/lib/i18n";
-import { Board } from "./Board";
-import { Smog } from "./Smog";
-import { Tanks } from "./Tanks";
-import { Throw } from "./Throw";
+
+// Each page downloads only its own exhibit.
+const Board = dynamic(() => import("./Board").then((m) => m.Board)), Smog = dynamic(() => import("./Smog").then((m) => m.Smog)), Tanks = dynamic(() => import("./Tanks").then((m) => m.Tanks)), Throw = dynamic(() => import("./Throw").then((m) => m.Throw));
 
 export function Exhibit({ slug, lang, title, text }: { slug: Slug; lang: Lang; title: string; text: string }) {
   switch (slug) {

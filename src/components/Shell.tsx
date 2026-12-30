@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Slug } from "@/content/types";
 import { content, names, other, url, type Lang } from "@/lib/i18n";
-import { Ending } from "@/mind/Ending";
+import { Ending } from "@/mind/LateEnding";
 import { Watch } from "@/mind/Watch";
 import { CopyAddress } from "./CopyAddress";
 

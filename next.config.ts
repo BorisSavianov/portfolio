@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const pages = "about|cv|work/[^/]+";
+const pages = "about|cv|cv/boris-savyanov\\.pdf|work/[^/]+";
 
 const config: NextConfig = {
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
@@ -11,7 +11,7 @@ const config: NextConfig = {
     return { beforeFiles: [{ source: "/", destination: "/en" }, { source: `/:path(${pages})`, destination: "/en/:path" }], afterFiles: [], fallback: [] };
   },
   async redirects() {
-    return [{ source: "/en", destination: "/", permanent: true }, { source: "/en/:path*", destination: "/:path*", permanent: true }];
+    return [{ source: "/en", destination: "/", permanent: true }, { source: "/en/:path((?!.*opengraph-image).*)", destination: "/:path", permanent: true }];
   },
 };
 export default config;

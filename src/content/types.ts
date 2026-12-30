@@ -33,6 +33,8 @@ export type Content = {
   cv: {
     title: string; description: string; profile: string;
     headings: { projects: string; experience: string; awards: string; education: string; skills: string; languages: string };
+    /** School and file labels. The school's name appears in the PDF only. */
+    city: string; school: string; download: string;
     projects: Entry[]; experience: Entry[]; awards: Entry[]; education: Entry[]; skills: Entry[]; languages: string;
   };
 };
