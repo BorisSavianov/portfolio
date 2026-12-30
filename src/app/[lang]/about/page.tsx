@@ -11,12 +11,12 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const lang = (await params).lang as Lang, { about } = content(lang);
   return (
     <Shell lang={lang} path="/about">
-      <h1 className="mt-8 text-[clamp(96px,17vw,360px)] leading-[.82]">{about.title}</h1>
-      <div className="mt-14 grid gap-14">
+      <h1 className="title mt-8 pt-[.08em]" style={{ "--em": 2.2 } as React.CSSProperties}>{about.title}</h1>
+      <div className="mt-20 grid gap-20">
         {about.sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="mb-3 text-[40px]">{s.title}</h2>
-            <div className="grid gap-3">{s.text.map((t) => <p key={t}>{t}</p>)}</div>
+          <section key={s.title} className="grid gap-x-10 gap-y-4 wide:grid-cols-[2fr_3fr]">
+            <h2 className="text-[clamp(44px,5.4cqw,72px)] leading-[.94]">{s.title}</h2>
+            <div className="grid content-start gap-3 text-[20px]">{s.text.map((t) => <p key={t}>{t}</p>)}</div>
           </section>
         ))}
       </div>

@@ -39,7 +39,7 @@ export const en: Content = {
         { title: "Test on a winter it hadn’t seen.", text: "And show the false alarms next to the hits." },
       ],
       result: ["1st place at the national hackathon “From Data to Idea”, November 2026.", "For Veliko Tarnovo last winter, its PM2.5 error a day ahead was 41% lower than the official European forecast’s: 3.6 against 6.1 µg/m³.", "Replaying that winter, it warns of 20 of the 23 bad days, with 21 false alarms. The European forecast catches 19, with 27."],
-      tech: ["It learns from 555 citizen sensors and 5.28 million hourly readings, plus the weather and the European CAMS forecast.", "The last-winter figures come from a replay, not from alerts sent at the time.", "Python for the model. TypeScript and Next.js for the site."],
+      tech: ["It learns from 555 citizen sensors and 5.28 million hourly readings, plus the weather and the European CAMS forecast.", "The last-winter figures come from a replay, not from alerts sent at the time.", "Python for the model. TypeScript and Next.js for the site.", "The model of the valley on this page uses real elevation data from Mapzen. Produced using Copernicus data and information funded by the European Union (EU-DEM layers). SRTM data courtesy of the U.S. Geological Survey."],
       links: [{ label: "Open the forecast", href: "https://dishay-vt.vercel.app/?lang=en" }, { label: "Telegram bot", href: "https://t.me/dishay_vt_bot" }],
     },
     mateo: {

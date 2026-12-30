@@ -13,7 +13,7 @@ export default async function CV({ params }: PageProps<"/[lang]/cv">) {
   const parts = [["projects", cv.projects], ["experience", cv.experience], ["awards", cv.awards], ["education", cv.education], ["skills", cv.skills]] as const;
   return (
     <Shell lang={lang} path="/cv">
-      <h1 className="mt-8 text-[clamp(96px,17vw,360px)] leading-[.82]">{cv.title}</h1>
+      <h1 className="title mt-8 pt-[.08em]" style={{ "--em": 1 } as React.CSSProperties}>{cv.title}</h1>
       <p className="lead mt-6">{cv.profile}</p>
       <div className="mt-14 grid max-w-5xl gap-14">
         {parts.map(([k, items]) => <section key={k} className="grid gap-4 wide:grid-cols-[1fr_3fr]"><h2 className="text-[40px]">{h[k]}</h2><Entries items={items} /></section>)}

@@ -4,25 +4,72 @@
 :root {
   color-scheme: light dark;
   --work: #fff; --ink: #000; --mind: #000; --think: #fff; --dim: #a3a3a8; --mark: #a897ff; --focus: #4a2cf0;
+  --c: var(--work); --t: var(--ink);
+  --land: cubic-bezier(.2, 0, .1, 1); --flood: cubic-bezier(.7, 0, .2, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root { --work: #000; --ink: #fff; --mind: #fff; --think: #000; --dim: #5d5d63; --mark: #4a2cf0; --focus: #a897ff; }
 }
+/* Each project owns a colour. --em is the width of its name in ems, so names can be fitted exactly. */
+[data-project="omnilab"] { --c: #0d5c56; --t: #fff; --em: 2.72; }
+[data-project="dishay-vt"] { --c: #4b3f86; --t: #fff; --em: 3.14; }
+[data-project="mateo"] { --c: #b83417; --t: #fff; --em: 2.02; }
+[data-project="brim"] { --c: #dfe2f2; --t: #181a2c; --em: 1.49; }
+[data-project="elia"] { --c: #1f5f2e; --t: #fff; --em: 1.39; }
+.flood { background: var(--c); color: var(--t); --focus: var(--t); }
+
 @theme inline {
   --color-*: initial;
-  --color-white: #fff; --color-work: var(--work); --color-ink: var(--ink); --color-mind: var(--mind); --color-think: var(--think);
+  --color-white: #fff; --color-black: #000; --color-work: var(--work); --color-ink: var(--ink); --color-mind: var(--mind); --color-think: var(--think);
   --color-dim: var(--dim); --color-seal: #4a2cf0; --color-mark: var(--mark);
   --font-poster: var(--face-poster), "Arial Narrow", sans-serif;
   --breakpoint-*: initial; --breakpoint-split: 821px; --breakpoint-wide: 1200px;
-  --spacing-page: clamp(18px, 2.6vw, 44px);
 }
 @layer base {
+  :root { --spacing-page: clamp(18px, 2.6vw, 44px); }
   body { background: var(--work); color: var(--ink); font: 400 18px/1.5 var(--face-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--face-poster), "Arial Narrow", sans-serif; font-weight: 900; letter-spacing: -.012em; line-height: 1; text-wrap: balance; }
   p { max-width: 60ch; text-wrap: pretty; }
   a { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .08em; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  aside :focus-visible { outline-color: var(--mark); }
+  aside { --focus: var(--mark); }
 }
+@utility px-page { padding-inline: var(--spacing-page); }
+@utility -mx-page { margin-inline: calc(var(--spacing-page) * -1); }
 @utility lead { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.32; max-width: 35em; }
 @utility tap { display: inline-flex; align-items: center; min-height: 44px; }
+/* A page title as wide as its column allows, up to a share of it. */
+@utility title { font-size: min(36cqw, 560px, (100cqw - 2 * var(--spacing-page)) / var(--em)); line-height: .8; letter-spacing: -.012em; margin-left: -.03em; white-space: nowrap; }
+
+@layer components {
+  /* Project list: rows on a desktop, full posters on a phone. The row never changes height; only the name inside grows. */
+  .row a { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: .1em var(--spacing-page); overflow: hidden; text-decoration: none; }
+  .row a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: scaleX(0); transform-origin: left; }
+  .row b { font: 900 clamp(46px, 5.6vw, 104px)/1.12 var(--font-poster); letter-spacing: -.012em; white-space: nowrap; transform-origin: 0 55%; transition: transform .22s var(--land); }
+  .row:first-child b { font-size: clamp(92px, 11.2vw, 208px); line-height: 1.02; }
+  .row a:is(:hover, :focus-visible) { color: var(--t); outline-offset: -5px; --focus: var(--t); }
+  .row a:is(:hover, :focus-visible)::before { transform: none; transition: transform .16s var(--land); }
+  .row a:is(:hover, :focus-visible) b { transform: scale(1.12); }
+  @media (max-width: 820.98px) {
+    .row a { min-height: calc(100svh - 96px - 56px); flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 22px var(--spacing-page) 26px; color: var(--t); --focus: var(--t); }
+    .row a::before { transform: none; }
+    .row a b, .row:first-child a b { font-size: min(52vw, (100vw - 2 * var(--spacing-page)) / var(--em)); line-height: .86; margin-left: -.03em; }
+    .row a:is(:hover, :focus-visible) b { transform: none; }
+    .row a span { font-size: 24px; line-height: 1.25; max-width: 15em; }
+    html:has(.row) { scroll-snap-type: y proximity; scroll-padding-bottom: 96px; }
+    .row { scroll-snap-align: start; }
+  }
+
+  .sculpture { opacity: 0; } .sculpture[data-on] { opacity: 1; }
+  .slider { display: block; width: 100%; height: 44px; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+  .slider::-webkit-slider-runnable-track { height: 4px; background: currentColor; } .slider::-moz-range-track { height: 4px; background: currentColor; }
+  .slider::-webkit-slider-thumb { appearance: none; width: 22px; height: 34px; margin-top: -15px; background: currentColor; } .slider::-moz-range-thumb { width: 22px; height: 34px; border: 0; border-radius: 0; background: currentColor; }
+  @media (max-width: 820.98px) { .figure text:not(.font-poster) { font-size: 44px; } }
+  .draw { stroke-dasharray: 1; animation: draw .9s cubic-bezier(.35, 0, .65, 1) both; } .arrive { animation: arrive .15s var(--land) .85s both; }
+  .smog { transition: transform .9s cubic-bezier(.4, 0, .2, 1); } .fallen { transform: rotate(82deg); transition: transform .45s cubic-bezier(.5, 0, .8, .4); }
+  summary { cursor: pointer; } summary::marker { font-size: .6em; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-snap-type: none !important; } }
+@media print { aside, header, footer .tap { display: none !important; } }
