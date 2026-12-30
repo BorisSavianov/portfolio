@@ -43,24 +43,27 @@ function tanks(g: Group) {
 const kinds: Record<Kind, { build: (g: Group) => void; rest: Pose; fov: number; reach: Pose }> = {
   queen: { build: queen, rest: { x: .22, y: 0, z: -.16 }, fov: 24, reach: { x: .5, y: 0, z: -.32 } },
   arc: { build: arc, rest: { x: .1, y: -.42, z: 0 }, fov: 24, reach: { x: .25, y: .7, z: 0 } },
-  valley: { build: hills, rest: { x: .42, y: -.6, z: 0 }, fov: 36, reach: { x: .3, y: .8, z: 0 } },
+  valley: { build: hills, rest: { x: .42, y: -.6, z: 0 }, fov: 41, reach: { x: .3, y: .8, z: 0 } },
   tanks: { build: tanks, rest: { x: .22, y: -.5, z: 0 }, fov: 25, reach: { x: .3, y: .8, z: 0 } },
 };
 
-/** Draws one object. It renders only while visible and moving, and holds still for reduced motion. */
-export function mount(canvas: HTMLCanvasElement, kind: Kind, still: boolean) {
+/** Width over height at which each object just fits. scripts/stills.mjs draws the still images at the same shape. */
+export const wides: Record<Kind, number> = { queen: .6, tanks: 1.05, arc: 2, valley: 1.7 };
+
+/** Draws one object. It renders only while visible and moving. */
+export function mount(canvas: HTMLCanvasElement, kind: Kind) {
   const { build, rest, fov, reach } = kinds[kind], gl = new WebGLRenderer({ canvas, alpha: true, antialias: true }), scene = new Scene(), cam = new PerspectiveCamera(fov, 1, .1, 60), g = new Group(), turn = new Group();
   build(g); turn.add(g); const sun = new DirectionalLight(0xffffff, 3.2); sun.position.set(-5, 6, 6); scene.add(turn, sun, new AmbientLight(0xffffff, .55)); cam.position.set(0, 1.1, 15); cam.lookAt(0, 0, 0);
-  const now = { ...rest }, to = { ...rest }; let raf = 0, on = false; const touch = matchMedia("(pointer: coarse)").matches, wide = kind === "queen" ? .6 : kind === "tanks" ? 1.05 : kind === "arc" ? 2 : 1.7;
+  const now = { ...rest }, to = { ...rest }; let raf = 0, on = false; const touch = matchMedia("(pointer: coarse)").matches, wide = wides[kind];
   const paint = () => { turn.rotation.set(now.x, now.y, now.z); gl.render(scene, cam); };
   const step = () => { let d = 0; for (const k of ["x", "y", "z"] as const) { now[k] += (to[k] - now[k]) * .08; d += Math.abs(to[k] - now[k]); } paint(); raf = on && d > .0008 ? requestAnimationFrame(step) : 0; };
-  const wake = () => { if (on && !still && !raf) raf = requestAnimationFrame(step); };
+  const wake = () => { if (on && !raf) raf = requestAnimationFrame(step); };
   const lean = (u: number, v: number) => { to.x = rest.x + reach.x * v; to.y = rest.y + reach.y * u; to.z = rest.z + reach.z * u; wake(); };
   const move = (e: PointerEvent) => { if (e.pointerType !== "touch") lean(e.clientX / innerWidth - .4, e.clientY / innerHeight - .4); };
   const scroll = () => { const r = canvas.getBoundingClientRect(), k = (r.top + r.height / 2) / innerHeight - .5; lean(k * .9, k * .5); };
   const size = new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(w, h, false); cam.aspect = w / h; cam.zoom = Math.min(1, cam.aspect / wide); cam.updateProjectionMatrix(); paint(); });
   const seen = new IntersectionObserver(([e]) => { on = e.isIntersecting; wake(); });
   size.observe(canvas); seen.observe(canvas);
-  if (!still) { if (touch) addEventListener("scroll", scroll, { passive: true }); else addEventListener("pointermove", move, { passive: true }); }
+  if (touch) addEventListener("scroll", scroll, { passive: true }); else addEventListener("pointermove", move, { passive: true });
   return () => { cancelAnimationFrame(raf); size.disconnect(); seen.disconnect(); removeEventListener("scroll", scroll); removeEventListener("pointermove", move); scene.traverse((o) => { if (o instanceof Mesh) { o.geometry.dispose(); o.material.dispose(); } }); gl.dispose(); };
 }
