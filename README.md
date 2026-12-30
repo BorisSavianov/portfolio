@@ -4,7 +4,7 @@
 
 My portfolio, in English and Bulgarian. While you read it, it writes down what you'll do next, seals the guess with a time, and opens it at the end. Then it tells you how it knew.
 
-![The home page: my name, five projects, and a black panel where the site keeps its notes](docs/home.webp)
+![The home page: my name, a list of projects with OmniLab highlighted, and a black panel holding a sealed guess](docs/home.webp)
 
 ## How the predictions work
 
