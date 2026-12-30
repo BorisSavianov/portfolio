@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { bg } from "@/content/bg";
 import { en } from "@/content/en";
+import type { Names } from "@/content/types";
 
 export const langs = ["en", "bg"] as const;
 export type Lang = (typeof langs)[number];
@@ -14,6 +15,8 @@ export function content(lang: string) {
   if (lang === "bg") return bg;
   notFound();
 }
+/** Project names, for client code that shouldn't download every page's text. */
+export const names = (lang: string) => Object.fromEntries(slugs.map((s) => [s, content(lang).work[s].name])) as Names;
 export const other = (lang: Lang): Lang => (lang === "en" ? "bg" : "en");
 /** English lives at the root, Bulgarian under /bg. */
 export const url = (lang: string, path = "") => (lang === "bg" ? `/bg${path}` : path || "/");

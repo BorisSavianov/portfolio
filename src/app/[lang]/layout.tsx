@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { content, langs, SITE, type Lang } from "@/lib/i18n";
+import { content, langs, names, SITE, type Lang } from "@/lib/i18n";
 import { body, poster } from "@/lib/fonts";
+import { Panel } from "@/mind/Panel";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -18,10 +19,7 @@ export default async function Layout({ params, children }: LayoutProps<"/[lang]"
         <a href="#content" className="fixed left-2 top-2 z-50 -translate-y-24 bg-seal px-4 py-3 font-semibold text-white focus:translate-y-0">{ui.skip}</a>
         <div className="split:grid split:grid-cols-[minmax(0,3fr)_minmax(290px,1fr)]">
           {children}
-          <aside aria-label={ui.mind} className="sticky bottom-0 flex h-24 flex-col justify-end bg-mind p-4 text-think split:top-0 split:h-svh split:p-7">
-            <p>{ui.mindIntro}</p>
-            <noscript><p className="mt-3">{ui.noScript}</p></noscript>
-          </aside>
+          <Panel lang={lang} names={names(lang)} ui={{ mind: ui.mind, mindIntro: ui.mindIntro, noScript: ui.noScript }} />
         </div>
       </body>
     </html>

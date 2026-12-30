@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { exhibits } from "@/content/exhibits";
 import { profile } from "@/scene/profile";
+import { think } from "@/mind/store";
 import { Act, Frame } from "./Frame";
 
 const FORECAST = 26, REAL = 53.9, Y = (v: number) => 560 - v * 8.2;
@@ -12,7 +13,7 @@ export function Smog({ lang }: { lang: Lang }) {
   const n = (x: number, d = 0) => x.toLocaleString(lang, { minimumFractionDigits: d });
   return (
     <Frame a={t.notes.a} b={t.notes.b} says={said ? t[said] : undefined}
-      actions={said ? <Act onClick={() => setSaid(null)}>{t.again}</Act> : <><Act onClick={() => setSaid("warned")}>{t.warn}</Act><Act onClick={() => setSaid("silent")}>{t.dont}</Act></>}>
+      actions={said ? <Act onClick={() => setSaid(null)}>{t.again}</Act> : <><Act onClick={() => { setSaid("warned"); think("warned"); }}>{t.warn}</Act><Act onClick={() => { setSaid("silent"); think("silent"); }}>{t.dont}</Act></>}>
       <svg viewBox="0 0 1000 620" className="figure block w-full" role="img" aria-label={`${t.chart}. ${said ? `${t.measured}: ${n(REAL, 1)}.` : `${t.forecast}: ${FORECAST}.`} ${t.limit}: 50.`}>
         <rect width="1000" height="620" fill="#2d2456" />
         <g className="smog" style={{ transform: `translateY(${Y(v)}px)` }}><rect width="1000" height="620" fill="#c9a27a" /><rect width="1000" height="6" fill="#ffe2bd" /></g>

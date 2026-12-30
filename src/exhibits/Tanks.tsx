@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { exhibits } from "@/content/exhibits";
 import { still } from "@/lib/motion";
+import { think } from "@/mind/store";
 import { Act, Frame } from "./Frame";
 
 const LIMIT = 2200, GOAL = 150, W = 460, H = 700, TOP = 140; // TOP is where each line sits
@@ -30,7 +31,7 @@ export function Tanks({ lang }: { lang: Lang }) {
     return () => { cancelAnimationFrame(s.raf); s.raf = 0; };
   }, []);
   useEffect(() => { const s = sim.current; s.to = [Math.min(1.2, ate.kcal / LIMIT), Math.min(1.2, ate.protein / GOAL)]; s.wave = 12; wake.current(); }, [ate]);
-  const eat = (kcal: number, protein: number) => setAte((a) => ({ kcal: a.kcal + kcal, protein: a.protein + protein }));
+  const eat = (kcal: number, protein: number) => { think(ate.kcal + kcal > LIMIT ? "over" : "ate"); setAte((a) => ({ kcal: a.kcal + kcal, protein: a.protein + protein })); };
   const tank = (x: number, liquid: string, line: string, value: number, unit: string, full: number) => (
     <g transform={`translate(${x} 0)`} clipPath="url(#tank)">
       <rect width={W} height={H} fill="#fff" /><path data-liquid d={surface(full, 0, 0, 0)} fill={liquid} />
@@ -41,7 +42,7 @@ export function Tanks({ lang }: { lang: Lang }) {
   );
   return (
     <Frame a={t.notes.a} b={t.notes.b} actions={<><Act onClick={() => eat(150, 25)}>{t.skyr}</Act><Act onClick={() => eat(620, 48)}>{t.chicken}</Act><Act onClick={() => setAte({ kcal: 0, protein: 0 })}>{t.empty}</Act></>} says="">
-      <svg ref={svg} viewBox="0 0 960 700" className="figure block w-full touch-pan-y" role="img" aria-label={`${t.chart}: ${ate.kcal} ${t.kcal}, ${ate.protein} ${t.protein}`} onPointerMove={(e) => { if (!still() && e.movementX) { sim.current.push += Math.max(-3, Math.min(3, e.movementX * .05)); wake.current(); } }}>
+      <svg ref={svg} viewBox="0 0 960 700" className="figure block w-full cursor-grab touch-pan-y active:cursor-grabbing" role="img" aria-label={`${t.chart}: ${ate.kcal} ${t.kcal}, ${ate.protein} ${t.protein}`} onPointerMove={(e) => { if (!still() && e.movementX) { sim.current.push += Math.max(-3, Math.min(3, e.movementX * .05)); wake.current(); } }}>
         <clipPath id="tank"><rect width={W} height={H} /></clipPath>
         {tank(0, "#ee4366", `${t.limit} ${LIMIT.toLocaleString(lang)}`, ate.kcal, t.kcal, 770 / LIMIT)}{tank(500, "#5b50e0", `${t.goal} ${GOAL}`, ate.protein, t.protein, 73 / GOAL)}
       </svg>

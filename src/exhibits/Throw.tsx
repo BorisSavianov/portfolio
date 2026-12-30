@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { exhibits } from "@/content/exhibits";
+import { think } from "@/mind/store";
 import { Act, Frame } from "./Frame";
 
 // The same throw as OmniLab's public demo: v0 = (8, 9) m/s, so it lands at 144 / g metres.
@@ -14,7 +15,7 @@ export function Throw({ lang }: { lang: Lang }) {
   const [guess, setGuess] = useState(18), [ran, setRan] = useState(false), [g, setG] = useState(4.9);
   const off = Math.abs(guess - land(4.9)), says = !ran ? undefined : g === 4.9 ? `${off < .5 ? t.exact : t.result(f(off, 1))} ${t.after}` : t.live(f(g, 1), f(land(g)));
   return (
-    <Frame a={t.notes.a} b={t.notes.b} says={says} actions={ran ? <Act onClick={() => { setRan(false); setG(4.9); }}>{t.again}</Act> : <Act onClick={() => setRan(true)}>{t.run}</Act>}>
+    <Frame a={t.notes.a} b={t.notes.b} says={says} actions={ran ? <Act onClick={() => { setRan(false); setG(4.9); }}>{t.again}</Act> : <Act onClick={() => { setRan(true); think(off < 4 ? "guessGood" : "guessFar", off); }}>{t.run}</Act>}>
       <svg viewBox="0 0 1000 400" className="figure block w-full overflow-visible" role="img" aria-label={t.chart}>
         <path d="M20 330H980" stroke="currentColor" strokeWidth="4" />
         {[0, 5, 10, 15, 20, 25, 30].map((m) => <g key={m} fill="currentColor"><rect x={X(m) - 2} y="330" width="4" height="14" /><text x={X(m)} y="384" textAnchor="middle" fontSize="32">{m}</text></g>)}

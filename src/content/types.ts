@@ -1,4 +1,5 @@
 export type Slug = "omnilab" | "dishay-vt" | "mateo" | "brim" | "elia";
+export type Names = Record<Slug, string>;
 export type Link = { label: string; href: string };
 export type Decision = { title: string; text: string };
 export type Work = {

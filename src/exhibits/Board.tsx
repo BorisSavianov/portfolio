@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { exhibits } from "@/content/exhibits";
 import { still, wait } from "@/lib/motion";
+import { evidence, think } from "@/mind/store";
 import { Act, Frame } from "./Frame";
 
 /** Paul Morphy, Paris Opera, 1858: the position before 16.Qb8+. The pieces are Mateo's own. */
@@ -34,8 +35,8 @@ export function Board({ lang }: { lang: Lang }) {
     if (pos[s]?.[0] === "w") return setPicked(s);
     if (!picked) return;
     const n = tries + 1; setTries(n);
-    if (picked === "b3" && s === "b8") return void finish(n === 1 ? t.first : t.solved(n));
-    setPicked(null); setFlash({ s, ok: false }); setTimeout(() => setFlash((f) => (f?.ok ? f : null)), 300); setSays(n === 1 ? t.wrong : t.wrongAgain);
+    if (picked === "b3" && s === "b8") { think(n === 1 ? "firstTry" : "solved"); evidence("dev", 1); return void finish(n === 1 ? t.first : t.solved(n)); }
+    think(n === 1 ? "wrongMove" : "stubborn"); setPicked(null); setFlash({ s, ok: false }); setTimeout(() => setFlash((f) => (f?.ok ? f : null)), 300); setSays(n === 1 ? t.wrong : t.wrongAgain);
   }
   const reset = () => { run.current++; setPos(start); setPicked(null); setTries(0); setSays(undefined); setFlash(null); setPhase("play"); };
   function keys(e: React.KeyboardEvent) {
@@ -43,7 +44,7 @@ export function Board({ lang }: { lang: Lang }) {
     const f = files[files.indexOf(focus[0]) + d[0]], r = +focus[1] + d[1]; if (!f || r < 1 || r > 8) return; setFocus(f + r); cell(f + r)?.focus();
   }
   return (
-    <Frame a={t.notes.a} b={t.notes.b} says={says} actions={phase === "mate" ? <Act onClick={reset}>{t.again}</Act> : <Act disabled={phase === "moving"} onClick={() => finish(t.shown)}>{t.show}</Act>}>
+    <Frame a={t.notes.a} b={t.notes.b} says={says} actions={phase === "mate" ? <Act onClick={reset}>{t.again}</Act> : <Act disabled={phase === "moving"} onClick={() => { think("shown"); void finish(t.shown); }}>{t.show}</Act>}>
       <div ref={host} role="group" aria-label={t.board} onKeyDown={keys} className="relative grid aspect-square touch-manipulation grid-cols-8 border-[3px] border-black max-wide:max-w-[35rem] max-split:mx-[calc(var(--spacing-page)*-1)] max-split:border-x-0">
         {squares.map((s) => {
           const p = pos[s], dark = (files.indexOf(s[0]) + +s[1]) % 2, on = s === picked, f = flash?.s === s ? flash : null;
