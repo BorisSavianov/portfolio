@@ -1,6 +1,6 @@
 # Portfolio
 
-**[savyanov.vercel.app](https://savyanov.vercel.app)**
+**[boris-savyanov.vercel.app](https://boris-savyanov.vercel.app)**
 
 My portfolio, in English and Bulgarian. While you read it, it writes down what you'll do next, seals the guess with a time, and opens it at the end. Then it tells you how it knew.
 

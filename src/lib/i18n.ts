@@ -7,8 +7,8 @@ export const langs = ["en", "bg"] as const;
 export type Lang = (typeof langs)[number];
 export const slugs = en.order;
 
-/** The production address. Vercel supplies its own host until a domain is chosen. */
-export const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "localhost:3000"}`;
+/** The public address. Fixed, because the project answers to several and Vercel would report another one. */
+export const SITE = process.env.VERCEL ? "https://boris-savyanov.vercel.app" : "http://localhost:3000";
 
 export function content(lang: string) {
   if (lang === "en") return en;
