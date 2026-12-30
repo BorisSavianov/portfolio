@@ -15,7 +15,7 @@ export const en: Content = {
     omnilab: {
       name: "OmniLab", line: "Guess what one change will do, then run it",
       lead: "A lab for programming and physics. You say what one change will do, run both versions, and learn from the difference.",
-      exhibit: { title: "Halve the gravity", text: "The same throw lands at 14.68 m under normal gravity and at 29.39 m under half of it. Before you see that, OmniLab asks where you think it will land." },
+      exhibit: { title: "Halve the gravity", text: "The same throw lands at 14.68 m under normal gravity and at 29.39 m under half of it. Before you see that, OmniLab asks where you think it will land." },
       problem: ["You can copy a working program, get the right answer and still not know why it works. Nothing asked you what you expected."],
       part: ["Two of us built it. I made most of the simulation builder, the mobile app and the accounts. My teammate made most of the project-based learning, and we shared the physics."],
       decisions: [
@@ -30,7 +30,7 @@ export const en: Content = {
     "dishay-vt": {
       name: "Дишай ВТ", nameLang: "bg", line: "Tomorrow’s air in Veliko Tarnovo",
       lead: "“Breathe, VT”. A forecast of the city’s air for the next 72 hours, and a warning the evening before a bad day.",
-      exhibit: { title: "18 December 2025", text: "Smog fills the valley. The day’s average reaches 53.9 µg/m³ of PM10, above the EU limit of 50. In a replay of that winter, the warning goes out at 19:00 the evening before." },
+      exhibit: { title: "18 December 2025", text: "Smog fills the valley. The day’s average reaches 53.9 µg/m³ of PM10, above the EU limit of 50. In a replay of that winter, the warning goes out at 19:00 the evening before." },
       problem: ["In winter, smoke from heating gets trapped in the valley. Most air apps tell you what the air is like now, and by then you’re already breathing it."],
       part: ["Three of us built it. I made the 3D story, the Telegram bot, the alerts and the iPhone app, and later much of the testing. One teammate built the forecasting model and the data behind it, the other much of the dashboard."],
       decisions: [
@@ -38,8 +38,8 @@ export const en: Content = {
         { title: "Speak to the person.", text: "Someone with asthma is warned sooner than someone without." },
         { title: "Test on a winter it hadn’t seen.", text: "And show the false alarms next to the hits." },
       ],
-      result: ["1st place at the national hackathon “From Data to Idea”, November 2026.", "For Veliko Tarnovo last winter, its PM2.5 error a day ahead was 41% lower than the official European forecast’s: 3.6 against 6.1 µg/m³.", "Replaying that winter, it warns of 20 of the 23 bad days, with 21 false alarms. The European forecast catches 19, with 27."],
-      tech: ["It learns from 555 citizen sensors and 5.28 million hourly readings, plus the weather and the European CAMS forecast.", "The last-winter figures come from a replay, not from alerts sent at the time.", "Python for the model. TypeScript and Next.js for the site.", "The model of the valley on this page uses real elevation data from Mapzen. Produced using Copernicus data and information funded by the European Union (EU-DEM layers). SRTM data courtesy of the U.S. Geological Survey."],
+      result: ["1st place at the national hackathon “From Data to Idea”, November 2026.", "For Veliko Tarnovo last winter, its PM2.5 error a day ahead was 41% lower than the official European forecast’s: 3.6 against 6.1 µg/m³.", "Replaying that winter, it warns of 20 of the 23 bad days, with 21 false alarms. The European forecast catches 19, with 27."],
+      tech: ["It learns from 555 citizen sensors and 5.28 million hourly readings, plus the weather and the European CAMS forecast.", "The last-winter figures come from a replay, not from alerts sent at the time.", "Python for the model. TypeScript and Next.js for the site.", "The model of the valley on this page uses real elevation data from Mapzen. Produced using Copernicus data and information funded by the European Union (EU-DEM layers). SRTM data courtesy of the U.S. Geological Survey."],
       links: [{ label: "Open the forecast", href: "https://dishay-vt.vercel.app/?lang=en" }, { label: "Telegram bot", href: "https://t.me/dishay_vt_bot" }],
     },
     mateo: {
@@ -95,7 +95,7 @@ export const en: Content = {
     city: "Veliko Tarnovo, Bulgaria", school: "Vasil Drumev High School of Mathematics and Natural Sciences, Veliko Tarnovo", download: "Download as PDF",
     projects: [
       { title: "OmniLab", meta: "Team of two", text: "A lab for programming and physics built around prediction. I made most of the simulation builder, the mobile app and the accounts.", href: "https://www.omni-lab.app/en" },
-      { title: "Дишай ВТ", meta: "Team of three", text: "A 72-hour air-quality forecast. I made the 3D story, the Telegram bot, the alerts and the iPhone app. Error 41% lower than the European forecast for Veliko Tarnovo last winter.", href: "https://dishay-vt.vercel.app" },
+      { title: "Дишай ВТ", meta: "Team of three", text: "A 72-hour air-quality forecast. I made the 3D story, the Telegram bot, the alerts and the iPhone app. PM2.5 error 41% lower than the European forecast for Veliko Tarnovo last winter.", href: "https://dishay-vt.vercel.app" },
       { title: "Mateo", meta: "On my own", text: "A chess app for Mac, with iPhone on the way. It plays like a person and explains mistakes, all on the device. Open source.", href: "https://mateo-chess.vercel.app" },
       { title: "ELIA", meta: "Team of two", text: "An environmental journal. I made the journal, scoring, community, achievements and quizzes.", href: "https://elia-hack-earth.vercel.app" },
     ],

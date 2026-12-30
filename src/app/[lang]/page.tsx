@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Entries } from "@/components/Entries";
 import { Shell } from "@/components/Shell";
+import type { Slug } from "@/content/types";
+import type { Kind } from "@/scene/mount";
 import { content, pageMeta, url, type Lang } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params, { meta } = content(lang), m = pageMeta(lang, "", meta.title, meta.description);
   return { ...m, title: { absolute: meta.title } };
 }
+
+const heights: Record<Kind, number> = { arc: 500, valley: 588, queen: 1667, tanks: 952 };
+/** On a phone each poster shows its project's object. ELIA has none, so it shows its example sentence. */
+const stills: Partial<Record<Slug, Kind>> = { omnilab: "arc", "dishay-vt": "valley", mateo: "queen", brim: "tanks" };
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang, c = content(lang);
@@ -23,7 +29,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             const w = c.work[slug];
             return (
               <li key={slug} data-project={slug} className="row">
-                <Link href={url(lang, `/work/${slug}`)}><b lang={w.nameLang}>{w.name}</b><span className="text-right max-split:text-left">{w.line}</span></Link>
+                <Link href={url(lang, `/work/${slug}`)}><b lang={w.nameLang}>{w.name}</b>{stills[slug]
+                  // eslint-disable-next-line @next/next/no-img-element -- a small ready-made file, shown on phones only
+                  ? <img src={`/still/${stills[slug]}.webp`} alt="" width={1000} height={heights[stills[slug]!]} loading="lazy" decoding="async" /> : <em aria-hidden="true">{w.exhibit.title}</em>}<span className="text-right max-split:text-left">{w.line}</span></Link>
               </li>
             );
           })}

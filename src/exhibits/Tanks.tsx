@@ -14,7 +14,7 @@ const surface = (full: number, tilt: number, wave: number, t: number) => {
 
 export function Tanks({ lang }: { lang: Lang }) {
   const t = exhibits[lang].brim, [ate, setAte] = useState({ kcal: 770, protein: 73 }), svg = useRef<SVGSVGElement>(null);
-  const sim = useRef({ a: 770 / LIMIT, b: 73 / GOAL, tilt: 0, v: 0, wave: 0, raf: 0, t: 0, to: [770 / LIMIT, 73 / GOAL], push: 0 });
+  const sim = useRef({ a: 770 / LIMIT, b: 73 / GOAL, tilt: 0, v: 0, wave: 0, raf: 0, t: 0, x: NaN, to: [770 / LIMIT, 73 / GOAL], push: 0 });
   const wake = useRef<() => void>(() => {});
   useEffect(() => {
     const s = sim.current, [a, b] = svg.current!.querySelectorAll<SVGPathElement>("[data-liquid]");
@@ -42,7 +42,7 @@ export function Tanks({ lang }: { lang: Lang }) {
   );
   return (
     <Frame a={t.notes.a} b={t.notes.b} actions={<><Act onClick={() => eat(150, 25)}>{t.skyr}</Act><Act onClick={() => eat(620, 48)}>{t.chicken}</Act><Act onClick={() => setAte({ kcal: 0, protein: 0 })}>{t.empty}</Act></>} says="">
-      <svg ref={svg} viewBox="0 0 960 700" className="figure block w-full cursor-grab touch-pan-y active:cursor-grabbing" role="img" aria-label={`${t.chart}: ${ate.kcal} ${t.kcal}, ${ate.protein} ${t.protein}`} onPointerMove={(e) => { if (!still() && e.movementX) { sim.current.push += Math.max(-3, Math.min(3, e.movementX * .05)); wake.current(); } }}>
+      <svg ref={svg} viewBox="0 0 960 700" className="figure block w-full cursor-grab touch-pan-y active:cursor-grabbing" role="img" aria-label={`${t.chart}: ${ate.kcal} ${t.kcal}, ${ate.protein} ${t.protein}`} onPointerDown={(e) => { sim.current.x = e.clientX; }} onPointerLeave={() => { sim.current.x = NaN; }} onPointerMove={(e) => { const s = sim.current, dx = e.clientX - s.x; s.x = e.clientX; /* movementX is always 0 for touch on iPhones */ if (!still() && dx) { s.push += Math.max(-3, Math.min(3, dx * .05)); wake.current(); } }}>
         <clipPath id="tank"><rect width={W} height={H} /></clipPath>
         {tank(0, "#ee4366", `${t.limit} ${LIMIT.toLocaleString(lang)}`, ate.kcal, t.kcal, 770 / LIMIT)}{tank(500, "#5b50e0", `${t.goal} ${GOAL}`, ate.protein, t.protein, 73 / GOAL)}
       </svg>

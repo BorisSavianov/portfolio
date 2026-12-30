@@ -45,7 +45,7 @@ export function Board({ lang }: { lang: Lang }) {
   }
   return (
     <Frame a={t.notes.a} b={t.notes.b} says={says} actions={phase === "mate" ? <Act onClick={reset}>{t.again}</Act> : <Act disabled={phase === "moving"} onClick={() => { think("shown"); void finish(t.shown); }}>{t.show}</Act>}>
-      <div ref={host} role="group" aria-label={t.board} onKeyDown={keys} className="relative grid aspect-square touch-manipulation grid-cols-8 border-[3px] border-black max-wide:max-w-[35rem] max-split:mx-[calc(var(--spacing-page)*-1)] max-split:border-x-0">
+      <div ref={host} role="group" aria-label={t.board} onKeyDown={keys} className="relative grid aspect-square touch-manipulation grid-cols-8 border-[3px] border-black split:max-wide:max-w-[35rem] max-split:mx-[calc(var(--spacing-page)*-1)] max-split:border-x-0">
         {squares.map((s) => {
           const p = pos[s], dark = (files.indexOf(s[0]) + +s[1]) % 2, on = s === picked, f = flash?.s === s ? flash : null;
           return (

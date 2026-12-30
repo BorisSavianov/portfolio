@@ -25,7 +25,7 @@ export function Throw({ lang }: { lang: Lang }) {
         <g transform={`translate(${X(guess)} 0)`} opacity={ran && g !== 4.9 ? .4 : 1}><path d="M0 330V200" stroke="currentColor" strokeWidth="6" /><path d="M0 200L64 222L0 246Z" fill="currentColor" /></g>
       </svg>
       <label className="mt-3 block font-semibold">
-        <span className="flex justify-between"><span>{ran ? t.gravity : t.guess}</span><span className="tabular-nums">{ran ? `${f(g, 1)} m/s²` : `${f(guess, 1)} m`}</span></span>
+        <span className="flex justify-between gap-4"><span>{ran ? t.gravity : t.guess}</span><span className="shrink-0 whitespace-nowrap tabular-nums">{ran ? `${f(g, 1)} m/s²` : `${f(guess, 1)} ${lang === "bg" ? "м" : "m"}`}</span></span>
         {ran ? <input key="g" type="range" min="4.5" max="20" step=".1" value={g} onChange={(e) => setG(+e.target.value)} className="slider" />
           : <input key="m" type="range" min="1" max="32" step=".1" value={guess} onChange={(e) => setGuess(+e.target.value)} className="slider" />}
       </label>

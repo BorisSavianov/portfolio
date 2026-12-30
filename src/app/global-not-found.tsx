@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: `404 · ${en.ui.home}`, description: 
 export default function NotFound() {
   return (
     <html lang="en" className={`${body.variable} ${poster.variable}`}>
-      <body className="flex min-h-svh flex-col justify-end p-page">
+      <body className="flex min-h-svh flex-col justify-end px-page pb-10">
         <main>
           <h1 className="text-[clamp(76px,14vw,300px)] leading-[.84]">{en.ui.notFound}</h1>
           <p className="lead mt-6">{en.ui.notFoundText} <Link href="/">{en.ui.backHome}</Link></p>

@@ -41,10 +41,10 @@ function tanks(g: Group) {
   }
 }
 const kinds: Record<Kind, { build: (g: Group) => void; rest: Pose; fov: number; reach: Pose }> = {
-  queen: { build: queen, rest: { x: .22, y: 0, z: -.16 }, fov: 24, reach: { x: .5, y: 0, z: -.32 } },
+  queen: { build: queen, rest: { x: .22, y: 0, z: -.16 }, fov: 24, reach: { x: .5, y: 0, z: -.14 } },
   arc: { build: arc, rest: { x: .1, y: -.42, z: 0 }, fov: 24, reach: { x: .25, y: .7, z: 0 } },
-  valley: { build: hills, rest: { x: .42, y: -.6, z: 0 }, fov: 41, reach: { x: .3, y: .8, z: 0 } },
-  tanks: { build: tanks, rest: { x: .22, y: -.5, z: 0 }, fov: 25, reach: { x: .3, y: .8, z: 0 } },
+  valley: { build: hills, rest: { x: .42, y: -.6, z: 0 }, fov: 41, reach: { x: .24, y: .7, z: 0 } },
+  tanks: { build: tanks, rest: { x: .22, y: -.5, z: 0 }, fov: 28, reach: { x: .3, y: .8, z: 0 } },
 };
 
 /** Width over height at which each object just fits. scripts/stills.mjs draws the still images at the same shape. */

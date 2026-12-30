@@ -12,7 +12,7 @@
 }
 /* Each project owns a colour. --em is the width of its name in ems, so names can be fitted exactly. */
 [data-project="omnilab"] { --c: #0d5c56; --t: #fff; --em: 2.72; }
-[data-project="dishay-vt"] { --c: #4b3f86; --t: #fff; --em: 3.14; }
+[data-project="dishay-vt"] { --c: #4b3f86; --t: #fff; --em: 3.14; --shift: 0; }
 [data-project="mateo"] { --c: #b83417; --t: #fff; --em: 2.02; }
 [data-project="brim"] { --c: #dfe2f2; --t: #181a2c; --em: 1.49; }
 [data-project="elia"] { --c: #1f5f2e; --t: #fff; --em: 1.39; }
@@ -40,7 +40,7 @@
 @utility lead { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.32; max-width: 35em; }
 @utility tap { display: inline-flex; align-items: center; min-height: 44px; }
 /* A page title as wide as its column allows, up to a share of it. */
-@utility title { font-size: min(36cqw, 560px, (100cqw - 2 * var(--spacing-page)) / var(--em)); line-height: .8; letter-spacing: -.012em; margin-left: -.03em; white-space: nowrap; }
+@utility title { font-size: min(36cqw, 560px, (100cqw - 2 * var(--spacing-page)) / var(--em)); line-height: .8; letter-spacing: -.012em; margin-left: var(--shift, -.03em); white-space: nowrap; }
 
 @layer components {
   /* Project list: rows on a desktop, full posters on a phone. The row never changes height; only the name inside grows. */
@@ -53,14 +53,17 @@
   .row a:is(:hover, :focus-visible) b { transform: scale(1.12); }
   .row[data-held] a:is(:hover, :focus-visible) b { transform: scale(1.18); }
   .row:first-child b { animation: nudge .32s var(--land) .55s; }
+  .row :is(img, em) { display: none; }
   @media (max-width: 820.98px) {
+    .row img { display: block; flex: 1 1 0; min-height: 0; width: 100%; padding-block: 18px; object-fit: contain; }
+    .row em { display: block; margin-block: auto; font: 900 clamp(40px, 12vw, 84px)/.96 var(--font-poster); letter-spacing: -.012em; text-wrap: balance; }
     .row a { min-height: calc(100svh - 96px - 56px); flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 22px var(--spacing-page) 26px; color: var(--t); --focus: var(--t); }
     .row a::before { transform: none; }
     .row a b, .row:first-child a b { font-size: min(52vw, (100vw - 2 * var(--spacing-page)) / var(--em)); line-height: .86; margin-left: -.03em; }
     .row a:is(:hover, :focus-visible) b, .row[data-held] a:is(:hover, :focus-visible) b { transform: none; }
     .row a span { font-size: 24px; line-height: 1.25; max-width: 15em; }
     html:has(.row) { scroll-snap-type: y proximity; scroll-padding-bottom: 96px; }
-    .row { scroll-snap-align: start; }
+    .row, header { scroll-snap-align: start; } /* the header too, or iPhones open the page on the first poster */
   }
 
   .flooding { position: fixed; inset: 0; z-index: 20; background: var(--c); }

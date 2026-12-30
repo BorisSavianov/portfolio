@@ -26,7 +26,7 @@ const objects: Partial<Record<Slug, { kind: Kind; box: string }>> = {
   omnilab: { kind: "arc", box: "split:h-[30cqw]" },
   "dishay-vt": { kind: "valley", box: "split:h-[34cqw]" },
   mateo: { kind: "queen", box: "split:-mt-[33cqw] split:ml-auto split:h-[48cqw] split:!w-[30cqw] split:-mr-[2cqw]" },
-  brim: { kind: "tanks", box: "split:-mt-[29cqw] split:ml-auto split:h-[42cqw] split:!w-[40cqw] split:-mr-[1cqw]" },
+  brim: { kind: "tanks", box: "split:-mt-[31cqw] split:ml-auto split:h-[47cqw] split:!w-[45cqw] split:-mr-[3cqw] split:-mb-[3cqw]" },
 };
 const pictures: Record<Slug, StaticImageData[]> = { omnilab: [], "dishay-vt": [story], mateo: [mac, phone], brim: [brim1, brim2, brim3], elia: [elia] };
 
@@ -60,8 +60,8 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work/[slug
           </Part>
         </div>
         {shots.length > 0 && (
-          <div data-stay="pictures" className="mt-20 flex items-start gap-[2.6cqw] max-split:flex-wrap">
-            {shots.map((s, k) => <Image key={s.src} src={s} alt={alts[k]} sizes={s.width > s.height ? "(max-width: 820px) 100vw, 56vw" : "(max-width: 820px) 46vw, 20vw"} className={s.width > s.height ? "h-auto w-full min-w-0 split:flex-[3]" : `h-auto min-w-0 ${slug === "brim" ? "w-[46%] split:w-[23cqw]" : "w-[60%] split:flex-1"}`} />)}
+          <div data-stay="pictures" tabIndex={slug === "brim" ? 0 : undefined} role={slug === "brim" ? "group" : undefined} aria-label={slug === "brim" ? alts.join(". ") : undefined} className={`mt-20 flex items-start gap-[2.6cqw] ${slug === "brim" ? "max-split:-mx-page max-split:snap-x max-split:scroll-px-page max-split:overflow-x-auto max-split:px-page" : "max-split:flex-wrap"}`}>
+            {shots.map((s, k) => <Image key={s.src} src={s} alt={alts[k]} sizes={s.width > s.height ? "(max-width: 820px) 100vw, 56vw" : "(max-width: 820px) 60vw, 20vw"} className={s.width > s.height ? "h-auto w-full min-w-0 split:flex-[3]" : `h-auto min-w-0 ${slug === "brim" ? "shrink-0 snap-start w-[min(62vw,300px)] split:w-[23cqw]" : "w-[60%] split:flex-1"}`} />)}
           </div>
         )}
         {w.tech && (

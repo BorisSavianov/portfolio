@@ -11,7 +11,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const lang = (await params).lang as Lang, { about } = content(lang);
   return (
     <Shell lang={lang} path="/about">
-      <h1 className="title mt-8 pt-[.08em]" style={{ "--em": 2.2 } as React.CSSProperties}>{about.title}</h1>
+      <h1 className="title mt-8 pt-[.08em]" style={{ "--em": 2.2, "--shift": lang === "en" ? 0 : undefined } as React.CSSProperties}>{about.title}</h1>
       <div className="mt-20 grid gap-20">
         {about.sections.map((s) => (
           <section key={s.title} className="grid gap-x-10 gap-y-4 wide:grid-cols-[2fr_3fr]">

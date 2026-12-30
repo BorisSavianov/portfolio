@@ -2,12 +2,12 @@
 const en = {
   omnilab: {
     guess: "Your guess for half gravity", run: "Run both", gravity: "Gravity", again: "Guess again",
-    notes: { a: { title: "Halve the gravity", text: "Same throw. Where will it land? Move the flag there, then run both." }, b: { title: "Normal gravity", text: "The throw lands at 14.68 m." } },
-    result: (off: string) => `It landed at 29.39 m, twice as far. You were ${off} m off.`, exact: "It landed at 29.39 m, twice as far. You were spot on.", after: "Now move the gravity yourself.",
+    notes: { a: { title: "Halve the gravity", text: "Same throw. Where will it land? Move the flag there, then run both." }, b: { title: "Normal gravity", text: "The throw lands at 14.68 m." } },
+    result: (off: string) => `It landed at 29.39 m, twice as far. You were ${off} m off.`, exact: "It landed at 29.39 m, twice as far. You were spot on.", after: "Now move the gravity yourself.",
     live: (g: string, m: string) => `At ${g} m/s² it lands at ${m} m.`, chart: "Two throws from the same point",
   },
   dishay: {
-    notes: { a: { title: "17 December 2025, evening", text: "Tomorrow’s forecast is 26 µg/m³ of PM10, level 3 of 6. A friend of yours has asthma. Do you warn them?" }, b: { title: "The EU limit is 50", text: "The higher the smog, the more dust in the air. It’s a scale, not the height of the real cloud." } },
+    notes: { a: { title: "17 December 2025, evening", text: "Tomorrow’s forecast is 26 µg/m³ of PM10, level 3 of 6. A friend of yours has asthma. Do you warn them?" }, b: { title: "The EU limit is 50", text: "The higher the smog, the more dust in the air. It’s a scale, not the height of the real cloud." } },
     warn: "Warn them", dont: "Don’t warn them", forecast: "Forecast", measured: "Measured", limit: "EU limit", again: "Ask me again",
     warned: "Good call. It reached 53.9, above the limit. The forecast saw the risk but not its size, which is why a warning goes out from level 3.",
     silent: "It reached 53.9, above the limit, and your friend didn’t know. The forecast was too low, but it would still have warned them.",
@@ -33,21 +33,21 @@ const en = {
 const bg: typeof en = {
   omnilab: {
     guess: "Твоето предположение при половин гравитация", run: "Пусни двете", gravity: "Гравитация", again: "Познай отново",
-    notes: { a: { title: "Половин гравитация", text: "Същото хвърляне. Къде ще падне топката? Премести флага там и пусни двете." }, b: { title: "Нормална гравитация", text: "Топката пада на 14,68 м." } },
-    result: (off) => `Падна на 29,39 м, два пъти по-далеч. Сгреши с ${off} м.`, exact: "Падна на 29,39 м, два пъти по-далеч. Позна точно.", after: "Сега сам промени гравитацията.",
+    notes: { a: { title: "Половин гравитация", text: "Същото хвърляне. Къде ще падне топката? Премести флага там и пусни двете." }, b: { title: "Нормална гравитация", text: "Топката пада на 14,68 м." } },
+    result: (off) => `Падна на 29,39 м, два пъти по-далеч. Сгреши с ${off} м.`, exact: "Падна на 29,39 м, два пъти по-далеч. Позна точно.", after: "Сега ти промени гравитацията.",
     live: (g, m) => `При ${g} m/s² пада на ${m} м.`, chart: "Две хвърляния от една и съща точка",
   },
   dishay: {
-    notes: { a: { title: "17 декември 2025 г., вечерта", text: "Прогнозата за утре е 26 µg/m³ PM10, ниво 3 от 6. Твой приятел има астма. Ще го предупредиш ли?" }, b: { title: "Нормата на ЕС е 50", text: "Колкото по-високо е смогът, толкова повече прах има във въздуха. Това е скала, а не височината на истинския облак." } },
+    notes: { a: { title: "17 декември 2025 г., вечерта", text: "Прогнозата за утре е 26 µg/m³ PM10, ниво 3 от 6. Твой приятел има астма. Ще го предупредиш ли?" }, b: { title: "Нормата на ЕС е 50", text: "Колкото по-високо е смогът, толкова повече прах има във въздуха. Това е скала, а не височината на истинския облак." } },
     warn: "Ще го предупредя", dont: "Няма", forecast: "Прогноза", measured: "Измерено", limit: "Норма на ЕС", again: "Попитай ме пак",
     warned: "Добро решение. Стигна 53,9, над нормата. Прогнозата видя риска, но не и размера му, затова предупреждението тръгва още от ниво 3.",
     silent: "Стигна 53,9, над нормата, а приятелят ти не знаеше. Прогнозата беше твърде ниска, но пак щеше да го предупреди.",
     chart: "Разрез на долината при Велико Търново, изпълнена със смог",
   },
   mateo: {
-    notes: { a: { title: "Ти си на ход", text: "Париж, 1858 г. Белите жертват дамата си и матират на следващия ход. Намери полето." }, b: { title: "Офицерът на g5", text: "пази d8. Запомни го." } },
+    notes: { a: { title: "Ти си на ход", text: "Париж, 1858 г. Белите жертват дамата си и матират на следващия ход. Намери полето." }, b: { title: "Офицерът на g5", text: "пази d8. Запомни го." } },
     show: "Покажи ми", again: "Нареди отново", board: "Шахматна позиция, белите са на ход", wrong: "Морфи не изигра този ход.", wrongAgain: "Виж какво пази b8 и не му обръщай внимание.",
-    first: "От първия път. Дама на b8, конят взема, топ на d8. Мат.", solved: (n) => `Успя от ${n}-ия опит. Дама на b8, конят взема, топ на d8. Мат.`, shown: "Дама на b8, конят взема, топ на d8. Мат.",
+    first: "От първия път. Дама на b8, конят взема, топ на d8. Мат.", solved: (n) => `Реши я с ${n} опита. Дама на b8, конят взема, топ на d8. Мат.`, shown: "Дама на b8, конят взема, топ на d8. Мат.",
     white: "Бели:", black: "Черни:", on: "на", names: { K: "цар", Q: "дама", R: "топ", B: "офицер", N: "кон", P: "пешка" },
   },
   brim: {
